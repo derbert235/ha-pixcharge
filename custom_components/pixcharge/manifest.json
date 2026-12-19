@@ -1,0 +1,19 @@
+{
+  "domain": "pixcharge",
+  "name": "PixCharge Power Bank (PC-15-1C)",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/local/pixcharge-ha",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "version": "0.8.0",
+  "requirements": ["bleak>=0.21.0", "pillow", "httpx"],
+  "bluetooth": [
+    { "local_name": "LED_BLE_*" },
+    { "local_name": "IDM-*" },
+    { "local_name": "PixCharge*" },
+    { "local_name": "PIXCHARGE*" },
+    { "local_name": "PC-15*" },
+    { "service_uuid": "000000fa-0000-1000-8000-00805f9b34fb" }
+  ]
+}

@@ -1,0 +1,33 @@
+# Beispiel-Card für Lovelace (nach Installation der raw-JS-Ressource)
+# Tipp: beide Cards unterstützen den visuellen Card-Editor — Felder wie
+# Entity, Titel, Pixelgröße, sofort senden und Profil-Dropdown sind
+# dort direkt einstellbar (YAML bleibt trotzdem voll nutzbar).
+type: custom:pixcharge-grid-card
+entity: light.display
+title: PixCharge PC-15-1C
+
+# Malprogramm: Kantenlänge eines Pixels in px (8–40)
+cell_size: 20
+# true = jeder gemalte Pixel sofort auf die Matrix senden (sonst Button
+# „Auf Matrix anzeigen“ benutzen)
+live: false
+
+# Profil-Dropdown und Sensoren für die Live-Zeile
+profiles_entity: select.profil
+energy:
+  PV: sensor.evcc_pv_power
+  Netz: sensor.evcc_grid_power
+  Haus: sensor.evcc_home_power
+  Batt: sensor.evcc_battery_soc
+
+# Optionale Standard-Ansicht ohne Custom-Card:
+# type: light
+# entity: light.display
+# (Schieberegler für Helligkeit in der Light-Card)
+
+# --- Paint-Card (freihändiges Malen wie in MS Paint) ---
+# type: custom:pixcharge-paint-card
+# entity: light.display
+# title: PixCharge Paint
+# cell_size: 20        # Kantenlänge eines Pixels in px (8–40)
+# live: false          # true = jeder Strich wird am Ende sofort gesendet

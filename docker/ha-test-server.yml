@@ -1,0 +1,31 @@
+# HA-Test-Server (Docker-Variante)
+# Sichtbar in Docker Desktop → Container "ha-test-server"
+#
+#   start:   ./tools/ha-test-server-docker.sh start   (Auto-Stop nach 30 Min.)
+#   stop:    ./tools/ha-test-server-docker.sh stop
+#   status:  ./tools/ha-test-server-docker.sh status
+#
+# UI:  http://127.0.0.1:8124
+# MCP: http://127.0.0.1:8124/api/mcp
+#
+# Bluetooth: Docker hat auf macOS keinen direkten BLE-Zugriff. Die BLE-Brücke
+# (tools/pixcharge_bridge.py, Port 8090) läuft nativ auf dem Mac und wird vom
+# Container über host.docker.internal:8090 angesprochen (bridge_url in der
+# pixcharge-Entry) → echte Powerbank-Tests gehen auch aus dem Container.
+
+services:
+  ha-test-server:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: ha-test-server
+    ports:
+      - "8124:8123"
+    volumes:
+      - ../.ha-test-docker:/config
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: "no"
+    environment:
+      - TZ=Europe/Berlin
+    labels:
+      org.label-schema.name: "HA-Test-Server"
+      org.label-schema.description: "PixCharge Testinstanz (Docker, BLE via Host-Brücke)"

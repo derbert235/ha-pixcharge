@@ -1,0 +1,9 @@
+# Beispiel-Card für Lovelace (nach Installation der raw-JS-Ressource)
+type: custom:pixcharge-grid-card
+entity: light.display
+title: PixCharge PC-15-1C
+
+# Optionale Standard-Ansicht ohne Custom-Card:
+# type: light
+# entity: light.display
+# (Schieberegler für Helligkeit in der Light-Card)

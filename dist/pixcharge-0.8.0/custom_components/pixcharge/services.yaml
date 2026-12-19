@@ -1,0 +1,447 @@
+set_pixel:
+  description: Setzt die Farbe eines einzelnen Pixels in der Matrix (x = Spalte, y = Zeile, 0-basiert).
+  fields:
+    entity_id:
+      description: PixCharge-Display (Light-Entity).
+      required: true
+      selector:
+        entity:
+          domain: light
+    x:
+      description: X-Koordinate (0 = links).
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 63
+    y:
+      description: Y-Koordinate (0 = oben).
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 63
+    color:
+      description: Farbe als "#rrggbb", "rrggbb" oder "r,g,b".
+      required: true
+      example: "#ff8800"
+      selector:
+        text:
+
+fill:
+  description: Füllt die gesamte Matrix mit einer Farbe.
+  fields:
+    entity_id:
+      description: PixCharge-Display (Light-Entity).
+      required: true
+      selector:
+        entity:
+          domain: light
+    color:
+      description: Farbe als "#rrggbb", "rrggbb" oder "r,g,b".
+      required: true
+      example: "#00ff00"
+      selector:
+        text:
+
+clear:
+  description: Löscht die Matrix (alle Pixel schwarz).
+  fields:
+    entity_id:
+      description: PixCharge-Display (Light-Entity).
+      required: true
+      selector:
+        entity:
+          domain: light
+
+set_brightness:
+  description: Setzt die Gesamt-Helligkeit des Displays (1-100).
+  fields:
+    entity_id:
+      description: PixCharge-Display (Light-Entity).
+      required: true
+      selector:
+        entity:
+          domain: light
+    brightness:
+      description: Helligkeit 1-100.
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 100
+
+upside_down:
+  description: Display kopfstehend darstellen (an/aus).
+  fields:
+    entity_id:
+      description: PixCharge-Display (Light-Entity).
+      required: true
+      selector:
+        entity:
+          domain: light
+    enabled:
+      description: Kopfstand-Modus.
+      required: true
+      selector:
+        boolean:
+
+upload_image:
+  description: >-
+    Ladet ein Bild hoch, speichert es und zeigt es 16x16 skaliert auf der Matrix.
+    Bild als Base64 (auch data:-URI) oder als Dateipfad im HA-Konfigurationsverzeichnis.
+  fields:
+    entity_id:
+      description: PixCharge-Display (Light-Entity).
+      required: true
+      selector:
+        entity:
+          domain: light
+    name:
+      description: Name, unter dem das Bild gespeichert wird (optional, sonst Dateiname).
+      selector:
+        text:
+    image:
+      description: Base64-codiertes Bild (z. B. aus der Lovelace-Card).
+      selector:
+        text:
+    path:
+      description: Dateipfad zu PNG/JPG/WebP (relativ zum HA-Konfigurationsverzeichnis oder absolut).
+      selector:
+        text:
+
+show_level:
+  description: >-
+    Pegelanzeige: ein Balken füllt die Matrix von links nach rechts.
+    scale="log" passt gut zu Dosisraten (µSv/h) oder Zählraten (cps).
+  fields:
+    entity_id:
+      description: PixCharge-Display (Light-Entity).
+      required: true
+      selector:
+        entity:
+          domain: light
+    value:
+      description: Aktueller Messwert.
+      required: true
+      selector:
+        number:
+          min: 0
+    maximum:
+      description: Skalenendwert (16 Pixel = maximum).
+      selector:
+        number:
+          min: 1
+    minimum:
+      description: Skalenstartwert (nur bei scale=log relevant).
+      selector:
+        number:
+          min: 0.001
+    scale:
+      description: logarithmisch (log) oder linear.
+      selector:
+        select:
+          options:
+            - log
+            - linear
+    thresholds:
+      description: Zwei Schwellwerte [Alarm1, Alarm2] für die Farbe grün/gelb/rot.
+      example: "[1, 10]"
+      selector:
+        text:
+    color:
+      description: Optionale feste Farbe, sonst automatisch nach Schwellwert.
+      selector:
+        text:
+
+show_histogram:
+  description: >-
+    Zeigt bis zu 16 Werte als Balken, einer pro Spalte (Höhe = Wert),
+    z. B. ein heruntergerechnetes Strahlungsspektrum.
+  fields:
+    entity_id:
+      description: PixCharge-Display (Light-Entity).
+      required: true
+      selector:
+        entity:
+          domain: light
+    values:
+      description: Liste von Zahlen (max. 16), z. B. "[3, 7, 12, ...]".
+      required: true
+      selector:
+        text:
+    maximum:
+      description: Optionaler Referenzwert für die Balkenhöhe (sonst der größte Wert).
+      selector:
+        number:
+          min: 1
+    thresholds:
+      description: Zwei Schwellwerte [Alarm1, Alarm2] für grün/gelb/rot.
+      selector:
+        text:
+    color:
+      description: Optionale einheitliche Farbe.
+      selector:
+        text:
+
+show_number:
+  description: >-
+    Messwert als Zahl (3x5-Schrift) auf der Matrix, z. B. "0.35".
+  fields:
+    entity_id:
+      description: PixCharge-Display (Light-Entity).
+      required: true
+      selector:
+        entity:
+          domain: light
+    value:
+      description: Aktueller Messwert (oder Text über "text").
+      required: true
+      selector:
+        number:
+          min: 0
+    text:
+      description: Optionaler Text statt der Zahl (max. 5 Zeichen, z. B. "12.5").
+      selector:
+        text:
+    decimals:
+      description: Nachkommastellen; leer = automatisch.
+      selector:
+        number:
+          min: 0
+          max: 3
+    color:
+      description: Farbe der Schrift, z. B. "#00ff00".
+      selector:
+        text:
+
+show_gauge:
+  description: >-
+    Dosisanzeige: oben der Zahlenwert, darunter ein Balken, der von links
+    nach rechts wächst. Farbe grün/gelb/rot nach Schwellwerten.
+  fields:
+    entity_id:
+      description: PixCharge-Display (Light-Entity).
+      required: true
+      selector:
+        entity:
+          domain: light
+    value:
+      description: Aktueller Messwert.
+      required: true
+      selector:
+        number:
+          min: 0
+    maximum:
+      description: Skalenendwert (16 Spalten = maximum).
+      selector:
+        number:
+          min: 1
+    minimum:
+      description: Skalenstartwert (nur bei scale=log relevant).
+      selector:
+        number:
+          min: 0.001
+    scale:
+      description: logarithmisch (log) oder linear.
+      selector:
+        select:
+          options:
+            - log
+            - linear
+    thresholds:
+      description: Zwei Schwellwerte [Alarm1, Alarm2] für grün/gelb/rot.
+      example: "[1, 10]"
+      selector:
+        text:
+    color:
+      description: Optionale feste Farbe.
+      selector:
+        text:
+
+show_profile:
+  description: >-
+    Zeigt ein Profil mit Balken, z. B. CPU- und Speicherauslastung des HA-Hosts.
+    Ohne 'values' werden die konfigurierten Profile bzw. Systemwerte verwendet.
+    Das Profil "Keines" schaltet das Display aus.
+    Ein ausgeschaltetes Display wird zum Zeichnen eines echten Profils automatisch
+    wieder eingeschaltet.
+  fields:
+    entity_id:
+      description: PixCharge-Display (Light-Entity).
+      required: true
+      selector:
+        entity:
+          domain: light
+    profile:
+      description: Profilname aus dem Dropdown, z. B. "System", "Energie" oder "Keines" (Display aus).
+      selector:
+        text:
+    values:
+      description: Optional - Liste von Prozentwerten, z. B. "[72, 81]".
+      selector:
+        text:
+    labels:
+      description: Optional - Labels für die Balken, z. B. "[CPU, RAM]".
+      selector:
+        text:
+    colors:
+      description: Optional - Farben pro Balken, z. B. "[#ffcc00, #00c8ff]".
+      selector:
+        text:
+    maximum:
+      description: Optional - Referenzwert für die Balkenhöhe, Standard 100.
+      selector:
+        number:
+          min: 1
+
+set_profile_interval:
+  description: >-
+    Aktualisiert die Profil-Anzeige automatisch alle N Sekunden.
+    0 schaltet die automatische Aktualisierung ab.
+  fields:
+    entity_id:
+      description: PixCharge-Display (Light-Entity).
+      required: true
+      selector:
+        entity:
+          domain: light
+    interval:
+      description: Sekunden zwischen den Aktualisierungen (0 = aus, 10-3600).
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 3600
+
+refresh:
+  description: Sendet alle 256 Pixel erneut (Hilfsmittel, wenn die Anzeige verstört ist).
+  fields:
+    entity_id:
+      description: PixCharge-Display (Light-Entity).
+      required: true
+      selector:
+        entity:
+          domain: light
+
+show_image:
+  description: Zeigt ein zuvor gespeichertes Bild auf der Matrix.
+  fields:
+    entity_id:
+      description: PixCharge-Display (Light-Entity).
+      required: true
+      selector:
+        entity:
+          domain: light
+    name:
+      description: Name des gespeicherten Bildes (z. B. "sonnenblume.png").
+      required: true
+      selector:
+        text:
+
+delete_image:
+  description: Löscht ein gespeichertes Bild aus der Liste der Bilder.
+  fields:
+    entity_id:
+      description: PixCharge-Display (Light-Entity).
+      required: true
+      selector:
+        entity:
+          domain: light
+    name:
+      description: Name des gespeicherten Bildes.
+      required: true
+      selector:
+        text:
+
+set_matrix:
+  description: >-
+    Setzt alle Pixel der Matrix in einem Schritt – zeilenweise von links oben.
+    Nutzt die Lovelace-Pixelmalerei, um ihren Zustand auf das Gerät zu senden.
+  fields:
+    entity_id:
+      description: PixCharge-Display (Light-Entity).
+      required: true
+      selector:
+        entity:
+          domain: light
+    colors:
+      description: >-
+        Genau width*height Farben, zeilenweise (erst Zeile 0 von links nach
+        rechts, dann Zeile 1, ...). Als Liste von "#rrggbb"-Werten oder als
+        String aus "#rrggbb"-Werten (mit Leerzeichen, Komma oder Umbruch
+        getrennt). Ohne Feld 'selector', damit auch lange Listen erlaubt sind.
+      required: true
+      example: "['#ff0000', '#00ff00', '#0000ff', ...]"
+
+save_painting:
+  description: >-
+    Speichert den aktuellen Zustand der Matrix (oder die übergebenen Pixel der
+    Pixelmalerei) als Gemälde im Ordner pixcharge_paintings. Das Gemälde
+    erscheint im Dropdown 'select.gemalde' und in der Lovelace-Card.
+  fields:
+    entity_id:
+      description: PixCharge-Display (Light-Entity).
+      required: true
+      selector:
+        entity:
+          domain: light
+    name:
+      description: >-
+        Name des Gemäldes (ohne .png, Sonderzeichen werden ersetzt).
+        Leer = "gemalde_JJJJ-MM-TT_HHMMSS".
+      selector:
+        text:
+    colors:
+      description: >-
+        Optional: Pixel des Gemäldes wie bei set_matrix. Fehlt das Feld, wird
+        der aktuelle Zustand der Matrix gespeichert.
+      example: "['#ff0000', '#00ff00', '#0000ff', ...]"
+
+show_painting:
+  description: Zeigt ein gespeichertes Gemälde auf der Matrix.
+  fields:
+    entity_id:
+      description: PixCharge-Display (Light-Entity).
+      required: true
+      selector:
+        entity:
+          domain: light
+    name:
+      description: Name des Gemäldes (z. B. "sonne.png").
+      required: true
+      selector:
+        text:
+
+delete_painting:
+  description: Löscht ein gespeichertes Gemälde.
+  fields:
+    entity_id:
+      description: PixCharge-Display (Light-Entity).
+      required: true
+      selector:
+        entity:
+          domain: light
+    name:
+      description: Name des Gemäldes.
+      required: true
+      selector:
+        text:
+
+get_painting:
+  description: >-
+    Gibt die Pixel eines gespeicherten Gemäldes zurück (width, height, colors),
+    ohne das Gerät zu verändern. Nutzt die Lovelace-Card, um ein Gemälde ins
+    Malprogramm zu laden. Antwort-Aktion: in Automationen mit 'response_variable'.
+  fields:
+    entity_id:
+      description: PixCharge-Display (Light-Entity).
+      required: true
+      selector:
+        entity:
+          domain: light
+    name:
+      description: Name des Gemäldes.
+      required: true
+      selector:
+        text:

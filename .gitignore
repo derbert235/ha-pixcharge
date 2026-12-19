@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Laufzeit-/Test-Instanzen (kein Quellcode; .ha-test-docker/.ha-live enthalten
+# zudem HA-Datenbanken, Logs und Secrets — niemals committen)
+.ha-e2e/
+.ha-live/
+.ha-test-docker/
+.pytest_cache/
+.venv-bridge/
+
+# MCP-Proxy-Sitzungskontexte (Momentaufnahmen mit internen IPs)
+mcpproxy_context*.json

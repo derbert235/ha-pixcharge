@@ -1,0 +1,44 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PixCharge Power Bank einrichten",
+        "description": "Gerät auswählen oder Adresse manuell angeben.",
+        "data": {
+          "address": "Gerät oder MAC-Adresse (auch \"auto\")",
+          "width": "Breite der Pixelmatrix",
+          "height": "Höhe der Pixelmatrix",
+          "bridge_url": "Remote-URL der BLE-Brücke (optional, z. B. http://raspi.local:8090)",
+          "reconnect_interval": "Auto-Reconnect alle N Sekunden",
+          "profiles_json": "Optionale Profile als JSON (z. B. System, CPU, RAM)"
+        }
+      }
+    },
+    "error": {
+      "invalid_address": "Ungültige Adresse. Format: AA:BB:CC:DD:EE:FF, eine UUID oder \"auto\".",
+      "invalid_bridge_url": "Die Brücken-URL muss mit http:// oder https:// beginnen.",
+      "invalid_profiles": "Die Profile müssen als JSON-Liste angegeben werden, z. B. [{\"name\":\"System\",\"bars\":[]}].",
+      "cannot_connect": "Gerät (oder BLE-Brücke) nicht erreichbar. Ist das Display aktiv und keine andere App verbunden?",
+      "unknown": "Unbekannter Fehler."
+    },
+    "abort": {
+      "already_configured": "Gerät ist bereits konfiguriert",
+      "not_supported": "Gerät wird nicht unterstützt"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "PixCharge-Optionen",
+        "description": "Auto-Reconnect und Profile anpassen.",
+        "data": {
+          "reconnect_interval": "Auto-Reconnect alle N Sekunden",
+          "profiles_json": "Profile als JSON (leer = Standardprofile)"
+        }
+      }
+    },
+    "error": {
+      "invalid_profiles": "Die Profile müssen als JSON-Liste angegeben werden, z. B. [{\"name\":\"System\",\"bars\":[]}]."
+    }
+  }
+}

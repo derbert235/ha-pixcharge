@@ -1,0 +1,5 @@
+{
+  "name": "PixCharge Power Bank",
+  "integration": true,
+  "min_ha_version": "2024.1"
+}
